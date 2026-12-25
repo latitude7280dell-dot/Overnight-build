@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install OpenCode
-        run: curl -fsSL https://opencode.ai | bash
+        run: npm install -g opencode-ai
 
       - name: Execute Overnight Task
         env:
@@ -22,7 +22,7 @@ jobs:
           git config user.name "OpenCode Agent"
           git config user.email "agent@https://github.com"
           git checkout -b overnight-progress
-          ~/.opencode/bin/opencode run "Read tasks.md and build the entire project step by step. Write tests, run them, fix any errors, and commit your changes frequently."
+          opencode run "Read tasks.md and build the entire project step by step. Write tests, run them, fix any errors, and commit your changes frequently."
           git add .
           git commit -m "Overnight OpenCode build" || true
           git push -u origin overnight-progress
